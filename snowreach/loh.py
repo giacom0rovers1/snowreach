@@ -33,7 +33,8 @@ difference understated the virga that turns into precipitation (20 against
 affected, because they use the reflectivity at the gate alone.
 
 Reference: Roversi et al., Virga hidden within the blind zone of spaceborne
-radars, Atmospheric Chemistry and Physics, submitted.
+radars, EGUsphere [preprint], https://doi.org/10.5194/egusphere-2026-6639,
+2026, in discussion for Atmospheric Measurement Techniques.
 """
 
 import numpy as np

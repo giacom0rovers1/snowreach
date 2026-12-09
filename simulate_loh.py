@@ -16,7 +16,8 @@ The numbers describe the observing geometry alone. A real satellite estimate
 adds the uncertainty of its retrieval on top of them.
 
 Reference: Roversi et al., Virga hidden within the blind zone of spaceborne
-radars, Atmospheric Chemistry and Physics, submitted.
+radars, EGUsphere [preprint], https://doi.org/10.5194/egusphere-2026-6639,
+2026, in discussion for Atmospheric Measurement Techniques.
 """
 
 import argparse

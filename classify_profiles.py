@@ -10,7 +10,8 @@ in dBZ over ``(time, range)``. Several files are concatenated and then sorted
 by time, so the order in which the glob returns them does not matter.
 
 Reference: Roversi et al., Virga hidden within the blind zone of spaceborne
-radars, Atmospheric Chemistry and Physics, submitted.
+radars, EGUsphere [preprint], https://doi.org/10.5194/egusphere-2026-6639,
+2026, in discussion for Atmospheric Measurement Techniques.
 """
 
 import argparse

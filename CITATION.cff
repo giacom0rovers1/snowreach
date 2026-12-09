@@ -3,7 +3,7 @@ title: "snowreach: virga classification and blind-zone simulation for vertically
 message: "If you use this software, please cite both the software and the paper it comes from."
 type: software
 license: BSD-3-Clause
-version: 1.0.2
+version: 1.1.0
 abstract: >-
   Two methods for deciding whether the snow a vertically pointing radar
   detects aloft reaches the ground: a classification of the profiles into
@@ -28,8 +28,10 @@ preferred-citation:
   title: >-
     Virga hidden within the blind zone of spaceborne radars: implications for
     surface snowfall estimates in coastal East Antarctica
-  status: submitted
-  journal: "Atmospheric Measurement Techniques"
+  status: preprint
+  journal: "EGUsphere"
+  doi: 10.5194/egusphere-2026-6639
+  notes: "In discussion for Atmospheric Measurement Techniques."
   year: 2026
   authors:
     - family-names: Roversi

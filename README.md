@@ -4,7 +4,8 @@ Does the snow that a spaceborne radar detects aloft really reach the ground?
 
 Two methods from Roversi et al., *Virga hidden within the blind zone of
 spaceborne radars: implications for surface snowfall estimates in coastal East
-Antarctica* (Atmospheric Measurement Techniques, submitted).
+Antarctica* (EGUsphere preprint, <https://doi.org/10.5194/egusphere-2026-6639>,
+in discussion for Atmospheric Measurement Techniques).
 
 1. **A classification** of the profiles of a vertically pointing radar into
    precipitation, virga and noise, according to whether the echo survives to
@@ -71,39 +72,68 @@ a data variable and order their dimensions the other way round.
 The simulated heights used in the paper are gates 13 (490 m, EarthCARE-like)
 and 19 and 26 (700 and 945 m, CloudSat-like), against the reference gate 2.
 
-## Reproducing the published numbers
+## Reproducing the numbers of the paper
 
-Over the four years of the record, 2020, 2021, 2023 and 2024, `simulate_loh.py`
-gives
+The paper analyses four years of the record, 2020, 2021, 2023 and 2024.
+On version 1.1.0 of the MRR archive, in which the gate at 105 m is repaired,
 
-| height | accumulation | excess | published |
+```
+python simulate_loh.py "path/to/MZS_MRR_MeK_202[0134]*_5min.nc" --gates 2 8 13 19 26
+```
+
+gives the numbers of the revised manuscript:
+
+| height | accumulation | excess | paper |
 |---|---|---|---|
-| 105 m | 212.5 mm | | 213.1 mm |
-| 315 m | 254.7 mm | +19.9 % | +20 % |
-| 490 m | 273.7 mm | +28.8 % | +29 % |
-| 700 m | 284.8 mm | +34.0 % | +34 % |
-| 945 m | 278.0 mm | +30.8 % | +31 % |
+| 105 m | 219.8 mm | | 220 mm |
+| 315 m | 254.7 mm | +15.9 % | +16 % |
+| 490 m | 273.7 mm | +24.5 % | +25 % |
+| 700 m | 284.8 mm | +29.5 % | +29 % |
+| 945 m | 278.0 mm | +26.5 % | +26 % |
 
-with the Bracci (Aggregates) relation, and the same agreement with Scarchilli.
-The totals differ from the published table by 0.3 %, which comes from the gap
-handling of the full pipeline. Both sit well inside the Monte Carlo interval
-of the relation itself, which is 189 to 240 mm at the reference gate.
+with the Bracci (Aggregates) relation, and the same agreement with Scarchilli
+(440.3 mm against 442 mm at 105 m). The totals differ from the table of the
+paper by at most 0.5 %, which comes from the gap handling of the full
+pipeline. Both sit well inside the Monte Carlo interval of the relation
+itself, which is 195 to 248 mm at the reference gate.
 
-On the occurrence side, virga is 38.4 % of the hydrometeor-bearing profiles
-at the reference gate, and the sweep follows the 105-m columns profile by
-profile:
+On the occurrence side, virga is 36.1 % of the 45 163 hydrometeor-bearing
+profiles at the reference gate, as in the paper, and the sweep follows the
+105-m columns profile by profile:
 
 | height | 105-m virga seen as precipitation | 105-m precipitation with no echo left |
 |---|---|---|
-| 315 m | 20.2 % | 3.1 % |
-| 490 m | 34.5 % | 7.0 % |
-| 700 m | 52.3 % | 12.3 % |
-| 945 m | 65.0 % | 18.7 % |
+| 315 m | 17.9 % | 4.0 % |
+| 490 m | 33.7 % | 8.1 % |
+| 700 m | 53.0 % | 13.5 % |
+| 945 m | 66.8 % | 20.0 % |
 
 The second column is the shallow precipitation that a radar with that lowest
 observable height misses entirely.
 
+Version 1.0.2 of the archive, with the gate at 105 m as IMProToo processes it
+by default, gives the numbers of the discussion paper instead (212.5 mm and
+38.4 % of virga at 105 m), as listed in the README of snowreach 1.0.2. The two
+versions differ only at 105 m, so the accumulations at the simulated heights
+are the same in both.
+
 ## Changes
+
+**1.1.0**
+
+* The reference archive is version 1.1.0 of the MRR record of Mario
+  Zucchelli Station, in which the gate at 105 m is processed again from the
+  raw data: in the earlier versions IMProToo cut part of its Doppler
+  spectrum. This README reproduces the revised manuscript on it. The method
+  and the code do not change.
+* The example month is taken from version 1.1.0. Its files also carry
+  `snowreach_class`, the class computed with this package, and `W_tilt`, the
+  correction of the Doppler velocity for the tilt of the beam. `open_mrr`
+  reads them with the rest.
+* The paper is cited as the EGUsphere preprint in discussion for Atmospheric
+  Measurement Techniques. The docstrings still gave it as submitted to
+  Atmospheric Chemistry and Physics.
+* The README points to the packages of the two companion papers.
 
 **1.0.2**
 
@@ -150,10 +180,25 @@ starts from. The docstring says which is which.
 MRR-2 vertical profiles and Parsivel size and velocity distributions at Mario
 Zucchelli Station are openly available as monthly NetCDF archives:
 
-* <https://doi.org/10.5281/zenodo.7907540> (MRR-2)
-* <https://doi.org/10.5281/zenodo.7907496> (Parsivel)
+* <https://doi.org/10.5281/zenodo.25020486> (MRR-2, version 1.1.0; every
+  version: <https://doi.org/10.5281/zenodo.7907540>)
+* <https://doi.org/10.5281/zenodo.22922844> (Parsivel, version 1.0.2; every
+  version: <https://doi.org/10.5281/zenodo.7907496>)
 
 The file under `example/` is one month taken from the first of those.
+
+## Related packages
+
+The two companion papers on the same record have their own packages:
+
+* **snowpair**, the evaluation of the reflectivity and Doppler velocity
+  products of the EarthCARE Cloud Profiling Radar against the MRR and the
+  Parsivel: <https://github.com/giacom0rovers1/snowpair>,
+  <https://doi.org/10.5281/zenodo.25015703>
+* **snowhabit**, the categories of frozen hydrometeors and the column
+  product from the MRR and the Parsivel:
+  <https://github.com/giacom0rovers1/snowhabit>,
+  <https://doi.org/10.5281/zenodo.25015711>
 
 ## Support
 

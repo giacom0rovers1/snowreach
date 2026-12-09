@@ -33,7 +33,8 @@ virga, and its top test looked at the discarded gate above the usable
 column instead of the two uppermost usable ones.
 
 Reference: Roversi et al., Virga hidden within the blind zone of spaceborne
-radars, Atmospheric Chemistry and Physics, submitted.
+radars, EGUsphere [preprint], https://doi.org/10.5194/egusphere-2026-6639,
+2026, in discussion for Atmospheric Measurement Techniques.
 """
 
 import numpy as np

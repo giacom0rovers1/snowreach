@@ -1,7 +1,8 @@
 """snowreach — does the snow detected aloft reach the ground?
 
 Two methods from Roversi et al., *Virga hidden within the blind zone of
-spaceborne radars* (Atmospheric Chemistry and Physics, submitted):
+spaceborne radars* (EGUsphere preprint, https://doi.org/10.5194/egusphere-2026-6639,
+in discussion for Atmospheric Measurement Techniques):
 
 * :mod:`snowreach.classify`, which labels the profiles of a vertically
   pointing radar as precipitation, virga or noise according to whether the
@@ -30,4 +31,4 @@ __all__ = ["classify", "occurrence", "to_hourly", "almost_reaching",
            "LABELS", "DEFAULT_GATE", "DEFAULT_THRESHOLD", "loh", "zesr",
            "open_mrr", "io"]
 
-__version__ = "1.0.2"
+__version__ = "1.1.0"
